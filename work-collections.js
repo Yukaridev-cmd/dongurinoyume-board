@@ -15,6 +15,9 @@
       panel.querySelectorAll('.board-photo-card').forEach(function (card) {
         card.hidden = !!q && !card.dataset.search.normalize('NFKC').toLocaleLowerCase().includes(q);
       });
+      panel.querySelectorAll('[data-work-photo-set]').forEach(function (set) {
+        set.hidden = !set.querySelector('.board-photo-card:not([hidden])');
+      });
       var count = panel.querySelectorAll(
         '.work:not([data-sale=excluded]):not([hidden]),.board-photo-card:not([hidden])'
       ).length;

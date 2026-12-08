@@ -26,10 +26,10 @@ function page() {
     w.eval(read(file));
   return dom;
 }
-test('44 photos retain source assets and keys while descriptive names and confirmed event months improve discovery', () => {
+test('51 photos retain source assets and keys while descriptive names and confirmed event months improve discovery', () => {
   const photos = JSON.parse(read('gallery.json'));
-  assert.equal(photos.length, 44);
-  assert.equal(new Set(photos.map((p) => p.id)).size, 44);
+  assert.equal(photos.length, 51);
+  assert.equal(new Set(photos.map((p) => p.id)).size, 51);
   for (const p of photos) {
     assert.ok(existsSync(new URL('../' + p.src, import.meta.url)));
     assert.ok(Math.max(p.width, p.height) <= 1080);
@@ -53,7 +53,7 @@ test('work collections are shallow, search all public names and preserve unsent 
     const panels = [...d.querySelectorAll('[data-work-panel]')];
     assert.equal(panels.length, 4);
     for (const [id, n] of [
-      ['works', 1],
+      ['works', 8],
       ['commission', 5],
       ['personal', 6],
       ['gift', 4],
@@ -111,7 +111,7 @@ test('event photos belong to matching existing information or chronological new 
     assert.equal(d.querySelectorAll('#view-event-record-heart-202511 .board-photo-card').length, 2);
     assert.equal(d.querySelectorAll('#view-event-record-kobe-202509 .board-photo-card').length, 3);
     assert.equal(d.querySelectorAll('#view-event-record-aichi-202604 .board-photo-card').length, 1);
-    assert.equal(d.querySelectorAll('.board-photo-card').length, 44);
+    assert.equal(d.querySelectorAll('.board-photo-card').length, 51);
     const may = d.getElementById('view-event-kiraria-0516');
     assert.match(may.querySelector('h2').textContent, /2026年5月/);
     assert.equal(may.querySelectorAll('.board-photo-card').length, 1);
@@ -128,7 +128,7 @@ test('event photos belong to matching existing information or chronological new 
       );
     for (const img of d.querySelectorAll('.board-photo-card img'))
       assert.equal(img.closest('details'), null, 'photo must start outside a disclosure');
-    assert.equal(d.querySelectorAll('.board-photo-card [data-inline-memo]').length, 44);
+    assert.equal(d.querySelectorAll('.board-photo-card [data-inline-memo]').length, 51);
     assert.ok(d.getElementById('view-event-heart').textContent.includes('2026年11月'));
   } finally {
     dom.window.close();
@@ -233,7 +233,7 @@ test('confirmed venues and public record month retain original event and photo i
         wombat.querySelector('[data-comment-key="photo:' + id + '"]').dataset.group,
         'ウォンバットマルシェ（2026年10月）'
       );
-    assert.equal(d.querySelectorAll('.board-photo-card').length, 44);
+    assert.equal(d.querySelectorAll('.board-photo-card').length, 51);
     assert.deepEqual(Array.from(dom.window.DonguriCommentCoverage.audit().uncovered), []);
   } finally {
     dom.window.close();
@@ -345,10 +345,40 @@ test('rejected background attempts remain in history; displayed originals preser
       assert.equal(input.selectionStart, 2);
       assert.equal(card.querySelector('a[href="' + row.output + '"]'), null);
     }
-    assert.equal(d.querySelectorAll('.board-photo-card').length, 44);
+    assert.equal(d.querySelectorAll('.board-photo-card').length, 51);
     assert.equal(d.querySelectorAll('[data-photo-original]').length, 0);
     assert.deepEqual(Array.from(dom.window.DonguriCommentCoverage.audit().uncovered), []);
   } finally {
     dom.window.close();
+  }
+});
+
+test('the two December additions group all seven photos and keep separate comment targets', () => {
+  const dom = page();
+  const w = dom.window;
+  const d = w.document;
+  try {
+    w.DonguriBoard.showView('works');
+    const groups = [...d.querySelectorAll('#work-collection-works [data-work-photo-set]')];
+    assert.equal(groups.length, 2);
+    assert.deepEqual(groups.map((g) => g.querySelectorAll('.board-photo-card').length), [4, 3]);
+    for (const group of groups) {
+      assert.ok(group.querySelector(':scope > .comment-corner-slot textarea'));
+      for (const photo of group.querySelectorAll('.board-photo-card')) {
+        assert.ok(photo.querySelector('textarea[data-inline-memo]'));
+        assert.ok(photo.querySelector('[data-photo]'));
+      }
+    }
+    const q = d.getElementById('work-search');
+    q.value = 'つけ襟';
+    q.dispatchEvent(new w.Event('input'));
+    assert.equal(groups[0].hidden, true);
+    assert.equal(groups[1].hidden, false);
+    assert.match(d.getElementById('work-collection-status').textContent, /3件/);
+    q.value = '';
+    q.dispatchEvent(new w.Event('input'));
+    assert.ok(groups.every((g) => !g.hidden));
+  } finally {
+    w.close();
   }
 });

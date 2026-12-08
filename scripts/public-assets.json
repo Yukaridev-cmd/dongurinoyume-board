@@ -30,7 +30,14 @@
     "gallery.css",
     "gallery.json",
     "comment-coverage.js",
-    "work-collections.js"
+    "work-collections.js",
+    "assets/gallery/photo-045.jpg",
+    "assets/gallery/photo-046.jpg",
+    "assets/gallery/photo-047.jpg",
+    "assets/gallery/photo-048.jpg",
+    "assets/gallery/photo-049.jpg",
+    "assets/gallery/photo-050.jpg",
+    "assets/gallery/photo-051.jpg"
   ],
   "fonts": [
     "assets/fonts/ZenMaruGothic-Medium.woff2",

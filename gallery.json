@@ -396,5 +396,68 @@
     "src": "assets/gallery/photo-044.jpg",
     "width": 811,
     "height": 1080
+  },
+  {
+    "id": "photo-045",
+    "category": "works",
+    "title": "ふわふわ縁のフードケープ（正面）",
+    "group": "ふわふわ縁のフードケープ",
+    "src": "assets/gallery/photo-045.jpg",
+    "width": 811,
+    "height": 1080
+  },
+  {
+    "id": "photo-046",
+    "category": "works",
+    "title": "ふわふわ縁のフードケープ（横）",
+    "group": "ふわふわ縁のフードケープ",
+    "src": "assets/gallery/photo-046.jpg",
+    "width": 811,
+    "height": 1080
+  },
+  {
+    "id": "photo-047",
+    "category": "works",
+    "title": "ふわふわ縁のフードケープ（後ろ）",
+    "group": "ふわふわ縁のフードケープ",
+    "src": "assets/gallery/photo-047.jpg",
+    "width": 811,
+    "height": 1080
+  },
+  {
+    "id": "photo-048",
+    "category": "works",
+    "title": "ふわふわ縁のフードケープ（作品単体）",
+    "group": "ふわふわ縁のフードケープ",
+    "src": "assets/gallery/photo-048.jpg",
+    "width": 811,
+    "height": 1080
+  },
+  {
+    "id": "photo-049",
+    "category": "works",
+    "title": "ベル付きクリスマスのつけ襟（正面）",
+    "group": "ベル付きクリスマスのつけ襟",
+    "src": "assets/gallery/photo-049.jpg",
+    "width": 811,
+    "height": 1080
+  },
+  {
+    "id": "photo-050",
+    "category": "works",
+    "title": "ベル付きクリスマスのつけ襟（横）",
+    "group": "ベル付きクリスマスのつけ襟",
+    "src": "assets/gallery/photo-050.jpg",
+    "width": 811,
+    "height": 1080
+  },
+  {
+    "id": "photo-051",
+    "category": "works",
+    "title": "ベル付きクリスマスのつけ襟（後ろ）",
+    "group": "ベル付きクリスマスのつけ襟",
+    "src": "assets/gallery/photo-051.jpg",
+    "width": 811,
+    "height": 1080
   }
 ]

@@ -35,7 +35,9 @@ try {
       result.required +
       ' content corners covered; ' +
       result.registered +
-      ' stable new targets; 44 individual imported photos.'
+      ' stable new targets; ' +
+      w.document.querySelectorAll('.board-photo-card').length +
+      ' individual imported photos.'
   );
 } finally {
   w.close();

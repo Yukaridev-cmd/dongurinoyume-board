@@ -42,7 +42,7 @@ test('every content corner has its own editor and new corner omissions fail the 
     const d = b.w.document,
       audit = b.w.DonguriCommentCoverage.audit();
     assert.deepEqual(Array.from(audit.uncovered), []);
-    assert.equal(audit.registered, 213);
+    assert.equal(audit.registered, 222);
     const baseline = JSON.parse(
       readFileSync(new URL('fixtures/comment-targets-v18.json', import.meta.url), 'utf8')
     );
@@ -52,7 +52,7 @@ test('every content corner has its own editor and new corner omissions fail the 
     for (const key of baseline) assert.ok(keys.has(key), 'preserved target ' + key);
     assert.equal(
       d.querySelectorAll('.board-photo-card .comment-corner-slot [data-inline-memo]').length,
-      44
+      51
     );
     assert.equal(d.querySelectorAll('figure .comment-corner-slot [data-inline-memo]').length, 66);
     assert.equal(
@@ -155,7 +155,7 @@ test('photo entry points stay inside the four-tab board and never write private 
     b.w.DonguriBoard.showView('works', 'work-photo-library');
     assert.equal(d.querySelector('.view.active').id, 'view-works');
     assert.equal(b.w.location.hash, '#work-photo-library');
-    assert.equal(d.querySelectorAll('#view-works .board-photo-card:not([hidden])').length, 16);
+    assert.equal(d.querySelectorAll('#view-works .board-photo-card:not([hidden])').length, 23);
     b.w.DonguriBoard.showView('events', 'event-photo-library');
     assert.equal(d.querySelector('.view.active').id, 'view-events');
     assert.equal(b.w.location.hash, '#event-photo-library');
